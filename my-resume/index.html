@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>宋欣芸 | 個人履歷</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --accent-color: #c9b197;
+            --bg-color: #f7f7f5;
+            --text-color: #333;
+            --white: #ffffff;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: "PingFang TC", "Microsoft JhengHei", sans-serif; }
+        
+        body { 
+            background-color: var(--bg-color); 
+            color: var(--text-color); 
+            line-height: 1.7; 
+            padding: 50px 20px; 
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container { 
+            max-width: 900px; 
+            margin: 0 auto; 
+            background: var(--white); 
+            padding: 60px; 
+            box-shadow: 0 15px 40px rgba(0,0,0,0.06); 
+            border-radius: 16px; 
+            border-top: 10px solid var(--accent-color);
+            position: relative;
+        }
+
+        header { 
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            align-items: center;
+            gap: 40px;
+            border-bottom: 2px solid #f0f0f0; 
+            padding-bottom: 40px; 
+            margin-bottom: 50px; 
+        }
+
+        .profile-photo { 
+            width: 130px; 
+            height: 130px; 
+            border-radius: 50%; 
+            object-fit: cover; 
+            border: 5px solid var(--white); 
+            box-shadow: 0 5px 15px rgba(0,0,0,0.12); 
+        }
+
+        .header-info h1 { font-size: 2.8rem; color: var(--primary-color); letter-spacing: 5px; margin-bottom: 5px; }
+        .header-info p { font-size: 1.2rem; color: var(--accent-color); font-weight: 600; }
+
+        .contact-info { 
+            text-align: right; 
+            font-size: 0.95rem;
+            color: #666;
+            padding: 15px;
+            border-left: 1px solid #eee;
+        }
+
+        .id-badge {
+            display: inline-block;
+            background: var(--primary-color);
+            color: #fff;
+            font-size: 0.8rem;
+            font-weight: bold;
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-bottom: 12px;
+        }
+
+        section { margin-bottom: 45px; }
+        h2 { 
+            font-size: 1.5rem; 
+            margin-bottom: 25px; 
+            color: var(--primary-color); 
+            display: flex;
+            align-items: center;
+        }
+        h2::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: #e0e0e0;
+            margin-left: 20px;
+        }
+
+        .card { padding: 25px; background: #fafafa; border-radius: 10px; border: 1px solid #f0f0f0; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+        .tag-container { display: flex; flex-wrap: wrap; gap: 10px; }
+        .tag { background: #f0f0f0; padding: 6px 15px; border-radius: 8px; font-size: 0.85rem; }
+
+        /* 音樂控制按鈕樣式 */
+        .music-control {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--primary-color);
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            z-index: 1000;
+            transition: transform 0.3s ease;
+        }
+        .music-control:hover { transform: scale(1.1); }
+        .music-control.playing { animation: rotate 5s linear infinite; }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        footer { text-align: center; margin-top: 60px; padding-top: 25px; font-size: 0.85rem; color: #bbb; border-top: 1px solid #eee; }
+
+        @media (max-width: 800px) {
+            header { grid-template-columns: 1fr; text-align: center; }
+            .contact-info { text-align: center; border-left: none; border-top: 1px solid #eee; margin-top: 20px; }
+            .grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<audio id="bgMusic" loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    您的瀏覽器不支援音樂播放。
+</audio>
+
+<div id="musicBtn" class="music-control">
+    <span id="musicIcon">♪</span>
+</div>
+
+<div class="container">
+    <header>
+        <img src="images/profile.jpg" alt="宋欣芸" class="profile-photo" onerror="this.src='https://via.placeholder.com/130?text=宋欣芸'">
+        <div class="header-info">
+            <h1>宋欣芸</h1>
+            <p>亞洲大學 | 室內設計學系</p>
+        </div>
+        <div class="contact-info">
+            <div class="id-badge">ID: 114055051</div>
+            <p>📧 s114055051@asia.edu.tw</p>
+            <p>📍 台中市霧峰區柳豐路500號</p>
+        </div>
+    </header>
+
+    <section>
+        <h2>個人簡介</h2>
+        <p>性格開朗且富有熱忱的室內設計系學生。深受野口勇有機美學啟發，擅長將自然元素與雕塑感融入設計，追求簡約與永續。致力於創造溫暖且具故事性的空間。</p>
+    </section>
+
+    <section>
+        <h2>教育背景</h2>
+        <div class="card">
+            <p><strong>亞洲大學 (Asia University)</strong></p>
+            <p>室內設計學系 | 學士學位 (2025 - 2029 預計畢業)</p>
+        </div>
+    </section>
+
+    <section>
+        <h2>核心技能</h2>
+        <div class="grid">
+            <div>
+                <strong>專業硬實力</strong>
+                <div class="tag-container">
+                    <span class="tag">室內設計概論</span><span class="tag">環境材料應用</span>
+                    <span class="tag">手繪表現技法</span><span class="tag">永續設計</span>
+                </div>
+            </div>
+            <div>
+                <strong>語言與軟實力</strong>
+                <div class="tag-container">
+                    <span class="tag">基礎日語</span><span class="tag">團隊協作</span>
+                    <span class="tag">活動企劃</span><span class="tag">跨領域溝通</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 宋欣芸 | ID: 114055051 | Asia University</p>
+    </footer>
+</div>
+
+<script>
+    const music = document.getElementById('bgMusic');
+    const btn = document.getElementById('musicBtn');
+    const icon = document.getElementById('musicIcon');
+
+    btn.addEventListener('click', () => {
+        if (music.paused) {
+            music.play();
+            btn.classList.add('playing');
+            icon.innerText = '⏸';
+        } else {
+            music.pause();
+            btn.classList.remove('playing');
+            icon.innerText = '♪';
+        }
+    });
+
+    // 嘗試在使用者第一次點擊頁面時自動播放
+    document.body.addEventListener('click', () => {
+        if (music.paused && !btn.classList.contains('manually-paused')) {
+            // music.play(); // 部分瀏覽器仍會阻擋，建議由按鈕觸發
+        }
+    }, { once: true });
+</script>
+
+</body>
+</html>
